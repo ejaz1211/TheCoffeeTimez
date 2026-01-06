@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TheCoffeeTimez - Discover the art of perfect coffee. Premium beans, expert brewing guides, and community for coffee lovers worldwide.">
+    <meta name="keywords" content="coffee, specialty coffee, coffee beans, brewing guide, coffee community, barista tips, coffee subscription">
+    <title>TheCoffeeTimez | Where Coffee Passion Meets Perfection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3e2723;
+            --secondary: #d7ccc8;
+            --accent: #8d6e63;
+            --highlight: #a1887f;
+            --light: #f5f1ee;
+            --dark: #2c1810;
+            --gold: #d4a574;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --shadow: 0 15px 40px rgba(62, 39, 35, 0.12);
+            --radius: 16px;
+            --border: 2px solid rgba(141, 110, 99, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--primary);
+            background-color: var(--light);
+            overflow-x: hidden;
+            font-weight: 400;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 4.2rem;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 3.4rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 40%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            bottom: -15px;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 2.3rem;
+            color: var(--dark);
+        }
+
+        p {
+            margin-bottom: 1.8rem;
+            font-size: 1.15rem;
+            color: var(--primary);
+            opacity: 0.9;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 42px;
+            background: linear-gradient(135deg, var(--accent), var(--dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 30px rgba(141, 110, 99, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.6s;
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(141, 110, 99, 0.4);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            margin: 0 auto;
+            color: var(--dark);
+        }
+
+        .section-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+
+        /* Header - Coffee Theme */
+        .coffee-header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(62, 39, 35, 0.95);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+        }
+
+        .coffee-header.scrolled {
+            padding: 12px 0;
+            background: rgba(62, 39, 35, 0.98);
+            box-shadow: 0 10px 30px rgba(44, 24, 16, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .coffee-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .coffee-logo h1 {
+            font-size: 1.9rem;
+            margin: 0;
+            color: var(--light);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-icon {
+            color: var(--gold);
+            font-size: 2rem;
+        }
+
+        .coffee-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .coffee-nav a {
+            text-decoration: none;
+            color: var(--light);
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .coffee-nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .coffee-nav a:hover {
+            color: var(--gold);
+        }
+
+        .coffee-nav a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section - Coffee */
+        .coffee-hero {
+            height: 100vh;
+            min-height: 900px;
+            background: linear-gradient(rgba(44, 24, 16, 0.85), rgba(62, 39, 35, 0.9)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coffee-hero:before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 5.2rem;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            color: var(--light);
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 750px;
+        }
+
+        .hero-highlight {
+            color: var(--gold);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-highlight:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: var(--gold);
+            bottom: -5px;
+            left: 0;
+            transform: scaleX(0.8);
+            transform-origin: left;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        /* Coffee Beans Animation */
+        .coffee-beans {
+            position: absolute;
+            bottom: 20px;
+            right: 5%;
+            display: flex;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .coffee-bean {
+            width: 15px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .coffee-bean:nth-child(2) {
+            animation-delay: 1s;
+            background: var(--accent);
+        }
+
+        .coffee-bean:nth-child(3) {
+            animation-delay: 2s;
+            background: var(--dark);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        /* Intro Section */
+        .coffee-intro {
+            background: var(--light);
+            position: relative;
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .intro-text h2 {
+            color: var(--dark);
+        }
+
+        .intro-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .intro-image:hover {
+            transform: translateY(-10px);
+        }
+
+        .intro-image:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(212, 165, 116, 0.1), transparent);
+            z-index: 1;
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .intro-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Coffee Types */
+        .coffee-types {
+            background: linear-gradient(135deg, #f9f5f2 0%, var(--light) 100%);
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .type-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-top: 5px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent), var(--gold));
+            transition: var(--transition);
+        }
+
+        .type-card:hover:before {
+            width: 100%;
+            opacity: 0.05;
+        }
+
+        .type-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 70px rgba(62, 39, 35, 0.15);
+        }
+
+        .type-icon {
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+            display: inline-block;
+            background: rgba(141, 110, 99, 0.1);
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+        }
+
+        .type-card h3 {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Brewing Guide */
+        .brewing-guide {
+            background: linear-gradient(to right, var(--dark), #3e2723);
+            color: var(--light);
+        }
+
+        .guide-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .guide-text h2 {
+            color: var(--light);
+        }
+
+        .guide-text h2:after {
+            background: var(--gold);
+        }
+
+        .guide-steps {
+            list-style: none;
+        }
+
+        .guide-steps li {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            background: var(--gold);
+            color: var(--dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .guide-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .guide-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Article Section */
+        .coffee-article {
+            background: var(--light);
+        }
+
+        .article-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .article-header {
+            background: linear-gradient(135deg, var(--dark), #3e2723);
+            color: white;
+            padding: 60px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-header:before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.2) 0%, transparent 70%);
+            top: -150px;
+            right: -150px;
+        }
+
+        .article-header h1 {
+            color: white;
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .article-body {
+            padding: 70px 50px;
+        }
+
+        .article-body h2 {
+            margin-top: 50px;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+
+        .article-body p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .coffee-tip {
+            background: linear-gradient(to right, rgba(212, 165, 116, 0.1), rgba(141, 110, 99, 0.05));
+            border-left: 4px solid var(--gold);
+            padding: 35px 40px;
+            margin: 40px 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .coffee-tip h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .coffee-tip h3 i {
+            color: var(--gold);
+        }
+
+        /* Community CTA */
+        .community-cta {
+            background: linear-gradient(135deg, #2c1810 0%, #3e2723 100%);
+            color: var(--light);
+            text-align: center;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .community-cta:before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+        }
+
+        .community-cta:after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            color: var(--light);
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+        }
+
+        .cta-content p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        .coffee-footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 100px 0 40px;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 70px;
+        }
+
+        .footer-column h3 {
+            color: var(--gold);
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--gold);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 18px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 10px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-item i {
+            color: var(--gold);
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .newsletter-form {
+            margin-top: 20px;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            h1 {
+                font-size: 3.8rem;
+            }
+            
+            h2 {
+                font-size: 3rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 4.5rem;
+            }
+            
+            .intro-content, .guide-content {
+                gap: 50px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3.2rem;
+            }
+            
+            h2 {
+                font-size: 2.6rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            
+            .intro-content, .guide-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .coffee-nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: rgba(62, 39, 35, 0.98);
+                padding: 30px;
+                transform: translateY(-150%);
+                transition: var(--transition);
+                opacity: 0;
+                backdrop-filter: blur(10px);
+                border-top: 1px solid rgba(212, 165, 116, 0.2);
+                z-index: 999;
+            }
+            
+            .coffee-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .coffee-nav ul {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .article-header h1 {
+                font-size: 3rem;
+            }
+            
+            section {
+                padding: 80px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-tagline {
+                font-size: 1.3rem;
+            }
+            
+            .article-body, .article-header {
+                padding: 40px 30px;
+            }
+            
+            .article-body p {
+                font-size: 1.1rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 2.8rem;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .article-meta {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .article-header h1 {
+                font-size: 2.4rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Coffee Header -->
+    <header class="coffee-header" id="header">
+        <div class="container header-container">
+            <div class="coffee-logo">
+                <i class="fas fa-coffee logo-icon"></i>
+                <h1>TheCoffeeTimez</h1>
+            </div>
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav class="coffee-nav" id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#intro">Our Story</a></li>
+                    <li><a href="#types">Coffee Types</a></li>
+                    <li><a href="#guide">Brewing Guide</a></li>
+                    <li><a href="#article">Coffee Journey</a></li>
+                    <li><a href="#community">Join Community</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Coffee Hero Section -->
+    <section class="coffee-hero" id="home">
+        <div class="container hero-content">
+            <h1>Every Sip Tells a Story</h1>
+            <p class="hero-tagline">Welcome to <span class="hero-highlight">TheCoffeeTimez</span>, where passion meets perfection in every cup. Discover the art of coffee, from bean to brew, and join a global community of coffee enthusiasts celebrating the world's favorite beverage.</p>
+            <div class="hero-buttons">
+                <a href="#article" class="btn">Begin Your Journey</a>
+                <a href="#guide" class="btn btn-outline">Learn to Brew</a>
+            </div>
+        </div>
+        <div class="coffee-beans">
+            <div class="coffee-bean"></div>
+            <div class="coffee-bean"></div>
+            <div class="coffee-bean"></div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="coffee-intro" id="intro">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2>Our Coffee Philosophy</h2>
+                    <p>At the heart of every great coffee experience lies a story—of the soil, the climate, the farmer, and the craft. <a href="https://thecoffeetimez.com/" target="_blank" style="color: var(--accent); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--gold);">TheCoffeeTimez</a> was born from a simple yet profound belief: that coffee is more than a beverage; it's a ritual, a connection, and an art form.</p>
+                    <p>We traverse the globe to source exceptional beans, cultivate relationships with ethical farmers, and share knowledge that transforms your daily brew into a moment of genuine delight. Our journey is about uncovering the extraordinary in every cup and building a community where coffee lovers can learn, share, and grow together.</p>
+                    <p>From single-origin discoveries to masterful brewing techniques, we're here to guide you through the rich, complex, and endlessly fascinating world of coffee.</p>
+                </div>
+                <div class="intro-image">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="TheCoffeeTimez Coffee Artistry">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coffee Types -->
+    <section class="coffee-types" id="types">
+        <div class="container">
+            <div class="section-title">
+                <h2>Explore Coffee Varieties</h2>
+            </div>
+            <p class="section-subtitle">Discover the unique characteristics of different coffee types and find your perfect match</p>
+            <div class="types-grid">
+                <div class="type-card">
+                    <i class="fas fa-mountain type-icon"></i>
+                    <h3>Single Origin</h3>
+                    <p>Experience the pure expression of coffee from a specific region, farm, or micro-lot. Each origin tells a unique story through distinct flavor profiles influenced by soil, altitude, and processing methods.</p>
+                </div>
+                <div class="type-card">
+                    <i class="fas fa-blend type-icon"></i>
+                    <h3>Specialty Blends</h3>
+                    <p>Masterfully crafted combinations of beans designed to create balanced, complex, and consistent flavor experiences. Our blends are created by expert roasters to highlight complementary characteristics.</p>
+                </div>
+                <div class="type-card">
+                    <i class="fas fa-leaf type-icon"></i>
+                    <h3>Decaf & Alternatives</h3>
+                    <p>Enjoy the rich coffee experience without the caffeine. Our carefully processed decaffeinated options and coffee alternatives maintain flavor integrity while offering flexibility for every lifestyle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brewing Guide -->
+    <section class="brewing-guide" id="guide">
+        <div class="container">
+            <div class="guide-content">
+                <div class="guide-text">
+                    <h2>The Art of Brewing</h2>
+                    <p>Transform your coffee routine with these essential brewing principles that unlock the full potential of your beans.</p>
+                    <ul class="guide-steps">
+                        <li>
+                            <div class="step-number">1</div>
+                            <div>
+                                <strong>Quality Beans:</strong> Start with freshly roasted, high-quality beans. Store them in an airtight container away from light, heat, and moisture.
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-number">2</div>
+                            <div>
+                                <strong>Proper Grinding:</strong> Grind beans just before brewing. Choose the right grind size for your method: coarse for French press, medium for drip, fine for espresso.
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-number">3</div>
+                            <div>
+                                <strong>Water Matters:</strong> Use filtered water at the ideal temperature (195-205°F or 90-96°C). The right water quality dramatically affects extraction and flavor.
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-number">4</div>
+                            <div>
+                                <strong>Brewing Ratio:</strong> Maintain consistency with the golden ratio: 1:15 to 1:18 coffee to water. Experiment to find your perfect strength.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="guide-image">
+                    <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Coffee Brewing Techniques">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coffee Article -->
+    <section class="coffee-article" id="article">
+        <div class="container">
+            <div class="article-container">
+                <div class="article-header">
+                    <h1>TheCoffeeTimez: Where Passion Brews Perfection</h1>
+                    <div class="article-meta">
+                        <div class="meta-item">
+                            <i class="far fa-calendar"></i>
+                            <span>Published: October 12, 2023</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="far fa-clock"></i>
+                            <span>Read Time: 8 minutes</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-tag"></i>
+                            <span>Category: Coffee Culture</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="article-body">
+                    <h2>The Journey From Bean to Cup</h2>
+                    <p>In a world that often moves too fast, coffee remains one of life's simple yet profound pleasures—a ritual that grounds us, connects us, and awakens our senses. At TheCoffeeTimez, we believe that understanding this journey deepens our appreciation and transforms each cup into a meaningful experience.</p>
+                    
+                    <div class="coffee-tip">
+                        <h3><i class="fas fa-lightbulb"></i> The Third Wave Revolution</h3>
+                        <p>We're part of coffee's "third wave"—a movement that treats coffee as an artisanal product rather than a commodity. This means focusing on quality, sustainability, and transparency at every stage, from farm relationships to brewing precision.</p>
+                    </div>
+                    
+                    <h2>Understanding Coffee Terroir</h2>
+                    <p>Much like wine, coffee expresses the unique characteristics of its growing environment—what the French call "terroir." Altitude, soil composition, rainfall, and temperature all influence the beans' development, creating distinctive flavor profiles that tell the story of their origin.</p>
+                    
+                    <p>Key factors that shape coffee flavor:</p>
+                    
+                    <ul>
+                        <li><strong>Altitude:</strong> Higher elevations typically produce denser beans with more complex acidity and nuanced flavors</li>
+                        <li><strong>Processing Method:</strong> Washed, natural, or honey processing dramatically affects sweetness, body, and flavor clarity</li>
+                        <li><strong>Bean Variety:</strong> Bourbon, Typica, Gesha, and other varieties each offer unique tasting notes and characteristics</li>
+                        <li><strong>Roast Profile:</strong> From light to dark, roasting unlocks (or conceals) the beans' inherent qualities</li>
+                    </ul>
+                    
+                    <h2>The Science of Flavor Extraction</h2>
+                    <p>Brewing coffee is essentially a scientific extraction process where hot water dissolves desirable compounds from the ground beans. Mastering this process requires understanding several key variables:</p>
+                    
+                    <ol>
+                        <li><strong>Grind Size:</strong> Surface area affects extraction rate—finer grinds extract faster, coarser grinds extract slower</li>
+                        <li><strong>Water Temperature:</strong> Optimal range (195-205°F) extracts sweetness and balances acidity</li>
+                        <li><strong>Contact Time:</strong> Varies by method—espresso extracts in 25-30 seconds, French press in 4 minutes</li>
+                        <li><strong>Agitation:</strong> Stirring or turbulence during brewing increases extraction efficiency</li>
+                    </ol>
+                    
+                    <div class="coffee-tip">
+                        <h3><i class="fas fa-seedling"></i> Sustainable Coffee Future</h3>
+                        <p>True coffee appreciation includes respecting the people and environments that produce it. We champion direct trade relationships, fair compensation for farmers, and environmentally responsible practices that ensure coffee's future for generations to come.</p>
+                    </div>
+                    
+                    <h2>Cultivating Coffee Community</h2>
+                    <p>Beyond the technical aspects, coffee's true magic lies in its power to connect people. TheCoffeeTimez is more than a resource—it's a gathering place for enthusiasts to share discoveries, troubleshoot brewing challenges, and celebrate the diverse cultures that coffee brings together.</p>
+                    
+                    <p>Our community initiatives include:</p>
+                    
+                    <p>Virtual cupping sessions that allow members to compare notes on new arrivals, brewing workshops that demystify techniques from pour-over to cold brew, farmer spotlight series that highlight the hardworking individuals behind our favorite beans, and seasonal recipe exchanges that explore coffee's culinary versatility.</p>
+                    
+                    <h2>Your Personal Coffee Journey</h2>
+                    <p>Whether you're taking your first steps beyond instant coffee or you're a seasoned home barista experimenting with water chemistry, TheCoffeeTimez meets you where you are. Our philosophy embraces curiosity over pretension, discovery over dogma, and joy over perfectionism.</p>
+                    
+                    <p>The world of coffee is vast, complex, and endlessly fascinating. With each new bean, each adjusted variable, each shared conversation, we deepen our understanding and enhance our enjoyment. At TheCoffeeTimez, we're not just drinking coffee—we're participating in a global tradition, supporting sustainable agriculture, and creating moments of genuine connection, one carefully crafted cup at a time.</p>
+                    
+                    <p>So pour yourself a cup, take a mindful sip, and join us in celebrating coffee in all its beautiful complexity. Your perfect brew awaits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community CTA -->
+    <section class="community-cta" id="community">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Join Our Coffee Community</h2>
+                <p>Connect with fellow coffee enthusiasts, share brewing experiences, and discover new favorites together. Become part of a global community that celebrates every aspect of coffee culture.</p>
+                <a href="#footer" class="btn">
+                    <i class="fas fa-users"></i>
+                    Connect Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="coffee-footer" id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TheCoffeeTimez</h3>
+                    <p>Your journey to coffee mastery begins here. Discover, learn, and connect with the global coffee community through expert guides, premium resources, and shared passion.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Explore More</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#intro"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+                        <li><a href="#types"><i class="fas fa-chevron-right"></i> Coffee Types</a></li>
+                        <li><a href="#guide"><i class="fas fa-chevron-right"></i> Brewing Guide</a></li>
+                        <li><a href="#article"><i class="fas fa-chevron-right"></i> Coffee Journey</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Stay Updated</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>hello@thecoffeetimez.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Global Coffee Community</span>
+                        </div>
+                    </div>
+                    <div class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address">
+                        <button class="btn" style="width: 100%; padding: 15px;">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 TheCoffeeTimez. All Rights Reserved. | Brewing Connections, One Cup at a Time</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileToggle.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animate coffee cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe type cards for animation
+        document.querySelectorAll('.type-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+        
+        // Newsletter form submission
+        document.querySelector('.newsletter-form .btn').addEventListener('click', function() {
+            const emailInput = document.querySelector('.newsletter-input');
+            if(emailInput.value && emailInput.value.includes('@')) {
+                alert('Thank you for subscribing to TheCoffeeTimez newsletter!');
+                emailInput.value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        });
+    </script>
+</body>
+</html>
